@@ -1,0 +1,357 @@
+# 🎯 Complete Step-by-Step Setup Guide for Gold Analytics AI Agent
+
+## Prerequisites Checklist
+
+Before starting, make sure you have:
+- ✅ Visual Studio Code installed (version 1.80.0 or higher)
+- ✅ Node.js installed (version 16.x or higher)
+- ✅ Internet connection (for downloading dependencies and API calls)
+
+### Check Your Versions
+
+Open a terminal and run:
+```bash
+code --version
+node --version
+npm --version
+```
+
+If you don't have Node.js, download it from: https://nodejs.org/
+
+---
+
+## 📁 Step 1: Create the Project Folder
+
+### Windows:
+```cmd
+cd %USERPROFILE%\Documents
+mkdir gold-analytics-ai
+cd gold-analytics-ai
+```
+
+### Mac/Linux:
+```bash
+cd ~/Documents
+mkdir gold-analytics-ai
+cd gold-analytics-ai
+```
+
+**Result:** You should now be in an empty `gold-analytics-ai` folder.
+
+---
+
+## 📝 Step 2: Create the Extension Files
+
+You need to create 3 files. Here's how:
+
+### Method A: Create Files in VS Code (Recommended)
+
+1. Open VS Code
+2. Click **File > Open Folder**
+3. Select the `gold-analytics-ai` folder you just created
+4. Click **Select Folder** (Windows) or **Open** (Mac)
+
+Now create the files:
+
+#### File 1: `extension.js`
+
+1. Click the **New File** icon in the Explorer sidebar
+2. Name it: `extension.js`
+3. Copy ALL the code from the first artifact I created (the JavaScript code)
+4. Paste it into `extension.js`
+5. Save with `Ctrl+S` (Windows) or `Cmd+S` (Mac)
+
+#### File 2: `package.json`
+
+1. Click **New File** again
+2. Name it: `package.json`
+3. Copy ALL the code from the second artifact (the JSON configuration)
+4. Paste it into `package.json`
+5. Save with `Ctrl+S` or `Cmd+S`
+
+#### File 3: `README.md` (Optional)
+
+1. Click **New File** again
+2. Name it: `README.md`
+3. Copy the README content from the third artifact
+4. Paste and save
+
+### Method B: Create Files via Terminal
+
+If you prefer terminal commands:
+
+```bash
+# Create empty files
+touch extension.js package.json README.md
+
+# Then open VS Code
+code .
+```
+
+Then paste the content into each file as described above.
+
+---
+
+## 📦 Step 3: Install Dependencies
+
+Open the **integrated terminal** in VS Code:
+- Press `` Ctrl+` `` (Windows/Linux)
+- Or press `` Cmd+` `` (Mac)
+- Or go to **View > Terminal**
+
+Run this command:
+
+```bash
+npm install
+```
+
+**What happens:**
+- npm reads your `package.json`
+- Downloads necessary VS Code extension libraries
+- Creates a `node_modules` folder
+- Creates a `package-lock.json` file
+
+**Expected output:**
+```
+added XX packages, and audited XX packages in Xs
+found 0 vulnerabilities
+```
+
+⚠️ **If you see errors:**
+- Make sure you're in the correct folder: `pwd` (Mac/Linux) or `cd` (Windows)
+- Check that `package.json` was saved correctly
+- Try `npm install --force`
+
+---
+
+## 🧪 Step 4: Test the Extension (Development Mode)
+
+This runs your extension in a test environment:
+
+1. In VS Code, press **F5** (or go to **Run > Start Debugging**)
+
+2. A new VS Code window will open titled **"[Extension Development Host]"**
+   - This is a separate VS Code instance with your extension loaded
+   - Keep both windows open!
+
+3. In the **Extension Development Host** window, test your extension:
+   
+   **Option A: Command Palette**
+   - Press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (Mac)
+   - Type: `Gold Analytics`
+   - Click **"Gold Analytics: Show Daily Report"**
+
+   **Option B: Keyboard Shortcut**
+   - Press `Ctrl+Shift+G` (Windows/Linux) or `Cmd+Shift+G` (Mac)
+
+4. **What you should see:**
+   - A loading screen appears
+   - After a few seconds, a beautiful analytics dashboard opens
+   - Shows gold price, sentiment, factor analysis, etc.
+
+5. **To test Quick Pulse:**
+   - Press `Ctrl+Shift+P` / `Cmd+Shift+P`
+   - Type: `Gold Analytics: Quick Market Pulse`
+   - A notification appears with a 1-sentence market update
+
+---
+
+## ⚙️ Step 5: Stop and Restart Testing
+
+- To **stop** the Extension Development Host: Close the window or press the red square ⏹️ in the debug toolbar
+- To **restart**: Press **F5** again in your original VS Code window
+
+---
+
+## 📦 Step 6: Package the Extension (Optional - For Permanent Installation)
+
+If you want to install the extension permanently in VS Code:
+
+### Install VSCE (VS Code Extension Manager)
+
+```bash
+npm install -g @vscode/vsce
+```
+
+⚠️ **If you get permission errors:**
+
+**Mac/Linux:**
+```bash
+sudo npm install -g @vscode/vsce
+```
+
+**Windows:** Run Command Prompt or PowerShell as Administrator
+
+### Package Your Extension
+
+In your terminal (inside the `gold-analytics-ai` folder):
+
+```bash
+vsce package
+```
+
+**Expected output:**
+```
+Executing prepublish script 'npm run lint'...
+ DONE  Packaged: /path/to/gold-analytics-ai/gold-analytics-ai-1.0.0.vsix (XX files, XX KB)
+```
+
+This creates a file: `gold-analytics-ai-1.0.0.vsix`
+
+### Install the VSIX File
+
+1. In VS Code, click the **Extensions** icon (4 squares) in the sidebar
+2. Click the **three dots** `...` at the top of Extensions panel
+3. Select **"Install from VSIX..."**
+4. Navigate to your `gold-analytics-ai` folder
+5. Select `gold-analytics-ai-1.0.0.vsix`
+6. Click **Install**
+
+**Success!** The extension is now permanently installed.
+
+---
+
+## 🎮 Step 7: Using the Extension
+
+### Method 1: Command Palette
+
+1. Press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (Mac)
+2. Type: `Gold Analytics`
+3. Choose:
+   - **"Gold Analytics: Show Daily Report"** - Full analysis
+   - **"Gold Analytics: Quick Market Pulse"** - Quick update
+
+### Method 2: Keyboard Shortcuts
+
+- **Full Report:** `Ctrl+Shift+G` (Windows/Linux) or `Cmd+Shift+G` (Mac)
+- **Quick Pulse:** `Ctrl+Alt+G` (Windows/Linux) or `Cmd+Alt+G` (Mac)
+
+### Method 3: Auto-Show on Startup
+
+1. Open Settings: `Ctrl+,` (Windows/Linux) or `Cmd+,` (Mac)
+2. Search for: `Gold Analytics`
+3. Check the box: **"Show On Startup"**
+4. Now the analytics will appear every time you open VS Code!
+
+---
+
+## 🎨 What You'll See
+
+### Loading Screen
+```
+🔍 Analyzing Gold Market...
+[spinning loader]
+Fetching real-time data and AI analysis...
+```
+
+### Analytics Dashboard
+- **Header:** Current gold price with % change
+- **Sentiment Badge:** Bullish/Bearish/Neutral (color-coded)
+- **Market Summary:** AI-generated overview
+- **Factor Analysis Table:** Status of all 7 factors
+- **Key Levels:** Support and resistance prices
+- **Short-Term Outlook:** Next 1-7 days prediction
+- **Risk Factors:** List of things to watch
+
+---
+
+## 🔧 Troubleshooting
+
+### Problem: "Cannot find module 'vscode'"
+
+**Solution:**
+```bash
+npm install
+```
+Make sure you're in the `gold-analytics-ai` folder.
+
+### Problem: Extension doesn't appear in Command Palette
+
+**Solution:**
+1. Reload VS Code: Press `Ctrl+Shift+P` > "Developer: Reload Window"
+2. Or restart VS Code completely
+
+### Problem: "Failed to fetch gold analytics"
+
+**Causes & Solutions:**
+- ❌ No internet connection → Connect to internet
+- ❌ API timeout → Try again in a few seconds
+- ❌ Rate limiting → Wait 1 minute and retry
+
+### Problem: Extension Host window doesn't open when pressing F5
+
+**Solution:**
+1. Make sure you have the `gold-analytics-ai` folder open in VS Code
+2. Check that `package.json` exists and is valid JSON
+3. Try: **Run > Start Debugging** from the menu
+
+### Problem: npm install fails
+
+**Solution:**
+```bash
+# Clear npm cache
+npm cache clean --force
+
+# Try again
+npm install
+```
+
+---
+
+## 📊 Folder Structure (Final Result)
+
+Your folder should look like this:
+
+```
+gold-analytics-ai/
+├── extension.js           (Main code)
+├── package.json          (Configuration)
+├── README.md             (Documentation)
+├── node_modules/         (Dependencies - auto-generated)
+├── package-lock.json     (Lock file - auto-generated)
+└── gold-analytics-ai-1.0.0.vsix  (Packaged extension - if you ran vsce package)
+```
+
+---
+
+## ✅ Quick Verification Checklist
+
+Before testing, verify:
+
+- [ ] You're in the `gold-analytics-ai` folder
+- [ ] `extension.js` contains the JavaScript code (should be ~350 lines)
+- [ ] `package.json` contains valid JSON (should be ~50 lines)
+- [ ] `node_modules` folder exists (after running `npm install`)
+- [ ] No error messages in the terminal
+- [ ] VS Code version is 1.80.0 or higher
+
+---
+
+## 🚀 Next Steps
+
+1. **Test it daily:** Market conditions change - run it every morning
+2. **Customize shortcuts:** Go to **File > Preferences > Keyboard Shortcuts** and search for "Gold Analytics"
+3. **Enable auto-start:** Set `goldAnalytics.showOnStartup` to `true` in settings
+4. **Share feedback:** If something breaks, check the terminal output in the Extension Development Host
+
+---
+
+## 💡 Pro Tips
+
+1. **Keep both windows open** when debugging (original VS Code + Extension Development Host)
+2. **Check the Debug Console** in the original window for error messages
+3. **Reload the Extension Host** if you make code changes: Press `Ctrl+R` in the Extension Development Host window
+4. **Use Quick Pulse** throughout the day for rapid updates
+5. **Bookmark key levels** shown in the report for trading decisions
+
+---
+
+## 🎉 You're Done!
+
+You now have a fully functional AI-powered gold analytics agent in VS Code!
+
+Press `Ctrl+Shift+G` / `Cmd+Shift+G` and watch the magic happen! 🪙✨
+
+---
+
+**Need help?** Check the troubleshooting section above or review the terminal output for specific error messages.

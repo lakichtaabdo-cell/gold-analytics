@@ -1,0 +1,78 @@
+{
+  "name": "gold-analytics-ai",
+  "displayName": "Gold Analytics AI Agent",
+  "description": "AI-powered daily gold market analytics based on macroeconomic factors",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gold-analytics.showDailyReport",
+        "title": "Gold Analytics: Show Live Dashboard",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "gold-analytics.quickPulse",
+        "title": "Gold Analytics: Quick Market Pulse",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "gold-analytics.refresh",
+        "title": "Gold Analytics: Refresh Now",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gold-analytics.toggleAutoRefresh",
+        "title": "Gold Analytics: Toggle Auto-Refresh",
+        "icon": "$(sync)"
+      }
+    ],
+    "configuration": {
+      "title": "Gold Analytics AI",
+      "properties": {
+        "goldAnalytics.showOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically show daily analytics when VS Code starts"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "gold-analytics.showDailyReport",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      },
+      {
+        "command": "gold-analytics.quickPulse",
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g"
+      },
+      {
+        "command": "gold-analytics.refresh",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "goldAnalyticsPanelActive"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "16.x",
+    "eslint": "^8.41.0"
+  }
+}
